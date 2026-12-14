@@ -9,11 +9,17 @@ Contributions are welcome. This repository is the authoritative source for the A
 
 ## Workflow
 
-The source of truth for this repository lives on GitLab and mirrors to GitHub. PRs are accepted on GitHub, but merging involves syncing back to GitLab, so expect slightly longer merge times than a typical GitHub project.
+This repository, on GitHub, is the source of truth: code, pull requests, issues and releases live here.
+
+CI runs on [`boomshadow-dev/anchored-development`](https://gitlab.com/boomshadow-dev/anchored-development), a public GitLab pull mirror whose only job is to run `.gitlab-ci.yml` on the maintainer's self-hosted runners. It has no merge requests or issues, so CI runs in branch pipelines. A GitHub Actions workflow triggers the mirror pull right after each push, and the pipeline's result posts back to the GitHub commit as the `ci/gitlab/gitlab.com` status.
+
+### Pull requests from forks
+
+The mirror copies only branches of this repository, so a pull request from a fork gets no CI. The maintainer reviews a fork's pull request locally and, when satisfied, pushes its commits to a branch in this repository. CI then runs on those same commits, and the status shows on the pull request.
 
 ### Branch protection
 
-Direct pushes to `main` are blocked at the GitLab project level. All changes reach `main` through merge requests, where the drift detection CI job runs automatically. This ensures every change is checked for artifact consistency before it lands.
+A ruleset on `main` blocks force-pushes and deletion, and admits a commit only once it carries a passing `ci/gitlab/gitlab.com` status. That pipeline includes the drift detection CI job, so every change is checked for artifact consistency before it lands.
 
 ## Licensing
 

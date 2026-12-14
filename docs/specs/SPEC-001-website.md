@@ -118,7 +118,7 @@ See [ADR-003](../decisions/ADR-003-dark-mode-approach.md) for the rationale, rej
 
 ## Deployment
 
-The site is deployed to Cloudflare Pages via native GitLab integration. Cloudflare connects to the GitLab.com repository and builds automatically. The repository is push-mirrored to GitHub for public visibility; the website footer links to the GitHub mirror.
+The site is deployed to Cloudflare Pages via native GitHub integration. Cloudflare connects to the GitHub repository and builds automatically. The website footer links to the GitHub repository, the project's source of truth.
 
 - **Production:** Deployed on every push to `main`.
 - **Preview:** Feature branches receive preview deployments at unique Cloudflare-assigned URLs.

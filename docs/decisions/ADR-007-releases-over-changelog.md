@@ -42,7 +42,7 @@ The site could deploy from `main` while rendering SPEC-000 from the most recent 
 - A contributor changing SPEC-000 proposes a version number and writes no date.
 - The tag does not control what is live. A SPEC-000 change is public from the moment it merges, shortly before its tag and release exist, and nothing forces the maintainer to publish them.
 - Spec changes cannot be merged and then published together as a batch. Wanting that would be the reason to revisit tag-based rendering.
-- Release notes live outside the repository, so they get no merge request review or drift detection, and they stay editable after publishing.
+- Release notes live outside the repository, so they get no pull request review or drift detection, and they stay editable after publishing.
 - Release notes depend on GitHub. If the project leaves GitHub, they have to be moved, and the annotated tags remain as a short history.
 
 ## Related Artifacts
