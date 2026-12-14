@@ -1,6 +1,6 @@
 ---
 title: "Website Technology Stack: Eleventy on Cloudflare Pages"
-description: "Adopted Eleventy (Build Awesome) v3 as the static site generator for anchored-dev.org, deployed via Cloudflare Pages native GitLab integration. Hugo was rejected despite its theme ecosystem because Go templating is less flexible for custom shortcode work and symlinks are silently ignored. Jekyll was rejected for Ruby dependency friction. Pandoc was rejected as a converter, not a site generator. Astro was rejected as overkill for a small site. Explicit CI deploy jobs were rejected in favor of Cloudflare's native integration."
+description: "Adopted Eleventy (Build Awesome) v3 as the static site generator for anchored-dev.org, deployed via Cloudflare Pages native GitHub integration. Hugo was rejected despite its theme ecosystem because Go templating is less flexible for custom shortcode work and symlinks are silently ignored. Jekyll was rejected for Ruby dependency friction. Pandoc was rejected as a converter, not a site generator. Astro was rejected as overkill for a small site. Explicit CI deploy jobs were rejected in favor of Cloudflare's native integration."
 status: accepted
 tags: [website, static-site-generator, eleventy, cloudflare-pages, deployment, hosting]
 ---
@@ -15,7 +15,7 @@ Anchored Development needs a website at anchored-dev.org to publish the framewor
 
 **The site must be simple and low-maintenance.** The initial scope is a small handful of pages: the spec rendered as the homepage, a companion getting-started guide, and a colophon. The framework is the product, not the website. Technology choices that optimize for scale, speed, or feature richness at the cost of simplicity are wrong for this use case.
 
-The repository is private on GitLab.com. The domain's DNS is managed by Cloudflare (free tier). The site content is static — no server-side logic, no database, no authentication.
+The repository is public on GitHub. The domain's DNS is managed by Cloudflare (free tier). The site content is static — no server-side logic, no database, no authentication.
 
 ## Decision
 
@@ -33,9 +33,9 @@ Eleventy was chosen for four reasons:
 
 **Minimal abstraction, minimal dependencies.** Eleventy v3 is ESM-native, Node.js only, and ships its own dev server with hot reload. The dependency footprint is small: `@11ty/eleventy`, `@11ty/eleventy-plugin-syntaxhighlight`, and a few markdown plugins. No Ruby, no Go, no framework runtime.
 
-### Hosting: Cloudflare Pages with native GitLab integration
+### Hosting: Cloudflare Pages with native GitHub integration
 
-Cloudflare Pages connects to the GitLab.com repository via OAuth and builds automatically on every push. Production deployments trigger on pushes to `main`. Feature branches get preview deployments at unique URLs.
+Cloudflare Pages connects to the GitHub repository and builds automatically on every push. Production deployments trigger on pushes to `main`. Feature branches get preview deployments at unique URLs.
 
 Build configuration (set in Cloudflare dashboard):
 - Framework preset: Eleventy
@@ -44,7 +44,7 @@ Build configuration (set in Cloudflare dashboard):
 - Environment variable: `NODE_VERSION=20`
 - Custom domain: anchored-dev.org
 
-Deployment is not a CI job — Cloudflare Pages handles builds and deploys independently via its native GitLab integration. This separation keeps CI focused on validation and testing, while Cloudflare owns the deploy pipeline.
+Deployment is not a CI job — Cloudflare Pages handles builds and deploys independently via its native GitHub integration. This separation keeps CI focused on validation and testing, while Cloudflare owns the deploy pipeline.
 
 ### Configuration: repo root
 
@@ -84,7 +84,7 @@ This is overkill for a small site. Astro's `node_modules` footprint is large, th
 
 ### Rejected: Explicit CI deploy jobs
 
-An alternative to Cloudflare's native GitLab integration is adding a `pages` stage to `.gitlab-ci.yml` that runs `npx wrangler pages deploy site/_site`. This gives full control over the deploy pipeline from CI.
+An alternative to Cloudflare's native GitHub integration is adding a `pages` stage to `.gitlab-ci.yml` that runs `npx wrangler pages deploy site/_site`. This gives full control over the deploy pipeline from CI.
 
 The tradeoff is operational overhead with no current benefit: storing `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as CI variables, maintaining the deploy job, and paying for CI minutes that Cloudflare would otherwise handle for free. The native integration is simpler and sufficient.
 
