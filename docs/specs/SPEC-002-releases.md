@@ -19,7 +19,7 @@ Nothing else is a release. Website changes and dependency updates deploy on merg
 
 Every release MUST have both an annotated git tag and a GitHub release:
 
-1. The merge request changing SPEC-000 bumps the `version` field in its frontmatter. The contributor proposes the number and the maintainer settles it in review. CI fails a merge request that changes SPEC-000 without bumping the version.
+1. The merge request changing SPEC-000 bumps the `version` field in its frontmatter. The contributor proposes the number and the maintainer settles it in review. CI fails a change to SPEC-000 that does not bump the version.
 2. After the merge, the maintainer tags the merge commit with the bare version number (`2.1.0`, no `v` prefix). The annotation is a one-line summary, so git itself keeps a short history of releases.
 3. Once the tag has reached GitHub, the maintainer publishes a GitHub release for it. The release date is the date it is published.
 

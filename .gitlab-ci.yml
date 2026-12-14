@@ -48,12 +48,19 @@ anchor-watch:
   script:
     - node .claude/agents/scripts/ci-drift-detector.mjs
   allow_failure: false
+  # Every change on its way to the default branch: a merge request, or a branch
+  # when the repository has no merge requests (a pull mirror of a repository
+  # hosted elsewhere). The script diffs from where the branch left the default
+  # branch.
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 # Enforces the versioning ritual (AGENTS.md § Versioning & releases): a change to
 # the framework spec is a release, so it must bump the version. Runs only when
-# SPEC-000 changed in an MR, and fails unless its version field changed in the same MR.
+# SPEC-000 changed on its way to the default branch, in a merge request or on a
+# branch with no merge request, and fails unless its version field changed too.
+# A branch pipeline compares against where the branch left the default branch.
 version-guard:
   stage: guard
   image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
@@ -63,7 +70,20 @@ version-guard:
     - apk add --no-cache git
   script:
     - |
-      if git diff "$CI_MERGE_REQUEST_DIFF_BASE_SHA" HEAD -- docs/specs/SPEC-000-anchored-development.md | grep -q '^+version:'; then
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
+        base="$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+      else
+        git fetch origin "+refs/heads/$CI_DEFAULT_BRANCH:refs/remotes/origin/$CI_DEFAULT_BRANCH"
+        base=$(git merge-base "origin/$CI_DEFAULT_BRANCH" HEAD)
+      fi
+      # The rule's `changes:` decides whether this job runs; this decides what it
+      # checks. A SPEC-000 change made on the default branch after this branch
+      # left it is not this branch's change, so it needs no bump here.
+      if git diff --quiet "$base" HEAD -- docs/specs/SPEC-000-anchored-development.md; then
+        echo "OK: this change does not touch SPEC-000."
+        exit 0
+      fi
+      if git diff "$base" HEAD -- docs/specs/SPEC-000-anchored-development.md | grep -q '^+version:'; then
         echo "OK: the SPEC-000 version was bumped."
       else
         echo "FAIL: SPEC-000 changed but its version field did not."
@@ -74,3 +94,8 @@ version-guard:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes:
         - docs/specs/SPEC-000-anchored-development.md
+    - if: '$CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+      changes:
+        paths:
+          - docs/specs/SPEC-000-anchored-development.md
+        compare_to: 'refs/heads/$CI_DEFAULT_BRANCH'

@@ -15,7 +15,7 @@ This project follows [Anchored Development](docs/specs/SPEC-000-anchored-develop
 - **ADRs**: `docs/decisions/` — architectural reasoning and rejected alternatives
 - **Skills**: `.claude/skills/` — spec and adr
 - **Agents**: `.claude/agents/` — drift-detector
-- **Drift detection**: `.claude/agents/drift-detector.md` — runs in CI on every merge request; invoke locally to verify artifact consistency before pushing
+- **Drift detection**: `.claude/agents/drift-detector.md` — runs in CI on every merge request and on every branch other than `main`; invoke locally to verify artifact consistency before pushing
 
 ## Versioning & releases
 
@@ -25,7 +25,7 @@ Anchored Development is a versioned standard ([SemVer](https://semver.org)). Any
 2. **Tag** the release with an annotated tag and a one-line summary (`git tag -a X.Y.Z` — no `v` prefix) once merged to `main`.
 3. **Publish** a GitHub release for the tag, with release notes written as [SPEC-002](docs/specs/SPEC-002-releases.md) describes.
 
-CI enforces step 1: a merge request that changes SPEC-000 fails unless it also bumps the version. Website changes and dependency updates are not releases. See [ADR-007](docs/decisions/ADR-007-releases-over-changelog.md) for why there is no changelog file.
+CI enforces step 1: a change to SPEC-000 fails unless it also bumps the version. Website changes and dependency updates are not releases. See [ADR-007](docs/decisions/ADR-007-releases-over-changelog.md) for why there is no changelog file.
 
 ## Website
 
