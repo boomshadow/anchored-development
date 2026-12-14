@@ -70,7 +70,7 @@ All fonts served via Google Fonts.
 
 **Eleventy (Build Awesome) v3** generates the site from markdown and Nunjucks templates. A custom shortcode reads the framework specification from its canonical location in the repository, strips the YAML frontmatter, and renders it through the same markdown-it pipeline as the rest of the site. The spec file is never duplicated. The site uses one small piece of hand-written client-side JavaScript — about a dozen lines that drive the theme slider; everything else is static HTML and CSS, and the content reads fine with JavaScript disabled. Themes are handled through CSS custom properties, overridden via a `data-theme` attribute on the page.
 
-**Cloudflare Pages** hosts the site and deploys automatically on every push to `main`. Preview deployments are created for feature branches.
+**Cloudflare Workers** hosts the site, and Workers Builds deploys it automatically on every push to `main`. Preview deployments are created for feature branches.
 
 The anchor icon was designed using AI image generation tools and refined by hand.
 

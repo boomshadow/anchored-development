@@ -1,11 +1,11 @@
 ---
-title: "Website Technology Stack: Eleventy on Cloudflare Pages"
-description: "Adopted Eleventy (Build Awesome) v3 as the static site generator for anchored-dev.org, deployed via Cloudflare Pages native GitHub integration. Hugo was rejected despite its theme ecosystem because Go templating is less flexible for custom shortcode work and symlinks are silently ignored. Jekyll was rejected for Ruby dependency friction. Pandoc was rejected as a converter, not a site generator. Astro was rejected as overkill for a small site. Explicit CI deploy jobs were rejected in favor of Cloudflare's native integration."
+title: "Website Technology Stack: Eleventy on Cloudflare Workers"
+description: "Adopted Eleventy (Build Awesome) v3 as the static site generator for anchored-dev.org, served as static assets by a Cloudflare Worker that Workers Builds builds and deploys from GitHub. Hugo was rejected despite its theme ecosystem because Go templating is less flexible for custom shortcode work and symlinks are silently ignored. Jekyll was rejected for Ruby dependency friction. Pandoc was rejected as a converter, not a site generator. Astro was rejected as overkill for a small site. Explicit CI deploy jobs were rejected in favor of Cloudflare's native integration."
 status: accepted
-tags: [website, static-site-generator, eleventy, cloudflare-pages, deployment, hosting]
+tags: [website, static-site-generator, eleventy, cloudflare-workers, workers-builds, deployment, hosting]
 ---
 
-# ADR-002: Website Technology Stack — Eleventy on Cloudflare Pages
+# ADR-002: Website Technology Stack — Eleventy on Cloudflare Workers
 
 ## Context
 
@@ -33,18 +33,17 @@ Eleventy was chosen for four reasons:
 
 **Minimal abstraction, minimal dependencies.** Eleventy v3 is ESM-native, Node.js only, and ships its own dev server with hot reload. The dependency footprint is small: `@11ty/eleventy`, `@11ty/eleventy-plugin-syntaxhighlight`, and a few markdown plugins. No Ruby, no Go, no framework runtime.
 
-### Hosting: Cloudflare Pages with native GitHub integration
+### Hosting: a Cloudflare Worker with static assets, built by Workers Builds
 
-Cloudflare Pages connects to the GitHub repository and builds automatically on every push. Production deployments trigger on pushes to `main`. Feature branches get preview deployments at unique URLs.
+The site is a Cloudflare Worker that serves the built files as static assets. Workers Builds, Cloudflare's native Git integration for Workers, connects to the GitHub repository and builds automatically on every push. Production deployments trigger on pushes to `main`. Feature branches get preview deployments at unique URLs.
 
-Build configuration (set in Cloudflare dashboard):
-- Framework preset: Eleventy
-- Build command: `npm run build`
-- Build output directory: `site/_site`
-- Environment variable: `NODE_VERSION=20`
+Build configuration:
+- Build command (Cloudflare dashboard): `npm run build`
+- Deploy command (Cloudflare dashboard): `npx wrangler deploy`
+- Static assets directory: `site/_site`, set by `[assets]` in `wrangler.toml`
 - Custom domain: anchored-dev.org
 
-Deployment is not a CI job — Cloudflare Pages handles builds and deploys independently via its native GitHub integration. This separation keeps CI focused on validation and testing, while Cloudflare owns the deploy pipeline.
+Deployment is not a CI job — Workers Builds handles builds and deploys independently via its native GitHub integration. This separation keeps CI focused on validation and testing, while Cloudflare owns the deploy pipeline.
 
 ### Configuration: repo root
 
@@ -84,11 +83,11 @@ This is overkill for a small site. Astro's `node_modules` footprint is large, th
 
 ### Rejected: Explicit CI deploy jobs
 
-An alternative to Cloudflare's native GitHub integration is adding a `pages` stage to `.gitlab-ci.yml` that runs `npx wrangler pages deploy site/_site`. This gives full control over the deploy pipeline from CI.
+An alternative to Cloudflare's native GitHub integration is adding a `pages` stage to `.gitlab-ci.yml` that runs `npx wrangler deploy`. This gives full control over the deploy pipeline from CI.
 
 The tradeoff is operational overhead with no current benefit: storing `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as CI variables, maintaining the deploy job, and paying for CI minutes that Cloudflare would otherwise handle for free. The native integration is simpler and sufficient.
 
-Note: `wrangler.toml` is present in the repository as configuration for Cloudflare's native build integration, which uses wrangler under the hood. The rejection here is of explicit deploy *jobs* in CI, not the wrangler configuration file itself.
+Note: `wrangler.toml` is present in the repository as the Worker's configuration, which Workers Builds' deploy command reads. The rejection here is of explicit deploy *jobs* in CI, not the wrangler configuration file itself.
 
 If the native integration ever proves insufficient (e.g., need for build-time secrets, conditional deployment logic, or integration testing before deploy), a CI-driven deploy job is a known escape hatch.
 
@@ -96,7 +95,7 @@ If the native integration ever proves insufficient (e.g., need for build-time se
 
 - Build configuration lives at the repository root. Build artifacts and dependencies are excluded from version control.
 - Site source lives at `site/src/`. Build output goes to `site/_site/`.
-- Cloudflare Pages must be configured in the dashboard (one-time manual setup after the code is merged to `main`).
+- The Worker's Git connection and build settings are configured in the Cloudflare dashboard (one-time manual setup).
 - No deployment stage was added to CI — deployment is decoupled from validation and drift detection.
 - Adding new pages means creating a markdown or Nunjucks file in `site/src/` with the appropriate layout in its frontmatter.
 - The build's spec rendering creates a coupling between the build and the spec file's location. If SPEC-000 moves, the build configuration must be updated. This is acceptable — the spec's location is defined by the framework itself and is unlikely to change.

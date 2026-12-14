@@ -31,7 +31,7 @@ CI enforces step 1: a change to SPEC-000 fails unless it also bumps the version.
 ## Website
 
 `site/` contains source files for the static site at anchored-dev.org.
-Built with Eleventy v3 (Build Awesome), deployed via Cloudflare Pages.
+Built with Eleventy v3 (Build Awesome), deployed as a Cloudflare Worker by Workers Builds.
 See [SPEC-001](docs/specs/SPEC-001-website.md) for behavioral expectations,
 [ADR-002](docs/decisions/ADR-002-website-technology-stack.md) for technology decisions,
 [ADR-003](docs/decisions/ADR-003-dark-mode-approach.md) for the dark mode approach,
