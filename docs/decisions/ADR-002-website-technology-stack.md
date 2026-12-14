@@ -40,6 +40,7 @@ The site is a Cloudflare Worker that serves the built files as static assets. Wo
 Build configuration:
 - Build command (Cloudflare dashboard): `npm run build`
 - Deploy command (Cloudflare dashboard): `npx wrangler deploy`
+- Wrangler: an exact-version `devDependency` in `package.json`, locked with integrity hashes in `package-lock.json`. Workers Builds installs the locked dependencies before building, so `npx wrangler` runs that pinned copy instead of downloading the newest release at build time.
 - Static assets directory: `site/_site`, set by `[assets]` in `wrangler.toml`
 - Custom domain: anchored-dev.org
 
