@@ -24,7 +24,7 @@ Output goes to `site/_site/`.
 
 == Deployment
 
-Deployed automatically via Cloudflare Pages on every push to `main`. Feature
+Deployed automatically by Cloudflare Workers Builds on every push to `main`. Feature
 branches get preview deployments at Cloudflare-assigned URLs.
 
 == Architecture

@@ -1,6 +1,6 @@
 ---
 title: "Website"
-description: "Behavioral expectations for anchored-dev.org. Covers page structure (homepage rendering SPEC-000, getting-started guide, colophon), content sourcing without file duplication, visual design system (Grand Budapest Hotel aesthetic with warm pastels and aubergine tones, a header light/dark theme slider that defaults to the operating system preference and remembers the visitor's choice), typography (Playfair Display, Libre Baskerville, Jost), link treatment (green in both palettes, deepened for light mode to meet WCAG AA contrast, with no visited-link distinction), rendering rules (heading anchors, rule-level anchors making each numbered principle individually deep-linkable, a pilcrow hover affordance on anchors, syntax highlighting, dark mode and theme toggle, responsive layout), and deployment via Cloudflare Pages."
+description: "Behavioral expectations for anchored-dev.org. Covers page structure (homepage rendering SPEC-000, getting-started guide, colophon), content sourcing without file duplication, visual design system (Grand Budapest Hotel aesthetic with warm pastels and aubergine tones, a header light/dark theme slider that defaults to the operating system preference and remembers the visitor's choice), typography (Playfair Display, Libre Baskerville, Jost), link treatment (green in both palettes, deepened for light mode to meet WCAG AA contrast, with no visited-link distinction), rendering rules (heading anchors, rule-level anchors making each numbered principle individually deep-linkable, a pilcrow hover affordance on anchors, syntax highlighting, dark mode and theme toggle, responsive layout), and deployment as a Cloudflare Worker built by Workers Builds."
 status: accepted
 tags: [website, anchored-dev-org, design-system, visual-identity, deployment, typography, color-palette, dark-mode, theme-toggle, deep-linking, anchors, pilcrow, accessibility, contrast, wcag, links]
 ---
@@ -118,7 +118,7 @@ See [ADR-003](../decisions/ADR-003-dark-mode-approach.md) for the rationale, rej
 
 ## Deployment
 
-The site is deployed to Cloudflare Pages via native GitHub integration. Cloudflare connects to the GitHub repository and builds automatically. The website footer links to the GitHub repository, the project's source of truth.
+The site is a Cloudflare Worker serving static assets, built and deployed by Workers Builds, Cloudflare's native Git integration. It connects to the GitHub repository and builds automatically. The website footer links to the GitHub repository, the project's source of truth.
 
 - **Production:** Deployed on every push to `main`.
 - **Preview:** Feature branches receive preview deployments at unique Cloudflare-assigned URLs.
@@ -128,7 +128,7 @@ The site is deployed to Cloudflare Pages via native GitHub integration. Cloudfla
 
 ## Related Artifacts
 
-- [ADR-002](../decisions/ADR-002-website-technology-stack.md) — technology stack decision (Eleventy, Cloudflare Pages)
+- [ADR-002](../decisions/ADR-002-website-technology-stack.md) — technology stack decision (Eleventy, Cloudflare Workers)
 - [ADR-003](../decisions/ADR-003-dark-mode-approach.md) — dark mode approach (persisted light/dark slider over CSS custom property overrides, defaulting to the OS preference and remembering the choice)
 - [ADR-004](../decisions/ADR-004-rule-level-anchors.md) — rule-level anchors added by the rendering pipeline rather than by promoting the principles to headings in SPEC-000
 - [ADR-005](../decisions/ADR-005-link-color-and-state.md) — per-palette link color for contrast, and the removal of visited-link styling

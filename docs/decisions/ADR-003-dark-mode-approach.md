@@ -94,4 +94,4 @@ This was rejected as disproportionate. Adding a browser-automation framework —
 ## Related Artifacts
 
 - [SPEC-001](../specs/SPEC-001-website.md) -- visual design system, the theme toggle, and rendering rules
-- [ADR-002](ADR-002-website-technology-stack.md) -- technology stack (Eleventy, Cloudflare Pages)
+- [ADR-002](ADR-002-website-technology-stack.md) -- technology stack (Eleventy, Cloudflare Workers)
