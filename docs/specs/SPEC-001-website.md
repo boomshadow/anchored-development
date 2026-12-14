@@ -121,7 +121,7 @@ See [ADR-003](../decisions/ADR-003-dark-mode-approach.md) for the rationale, rej
 The site is a Cloudflare Worker serving static assets, built and deployed by Workers Builds, Cloudflare's native Git integration. It connects to the GitHub repository and builds automatically. The website footer links to the GitHub repository, the project's source of truth.
 
 - **Production:** Deployed on every push to `main`.
-- **Preview:** Feature branches receive preview deployments at unique Cloudflare-assigned URLs.
+- **Preview:** Feature branches receive preview deployments (Worker Previews) at unique Cloudflare-assigned URLs.
 - **Custom domain:** anchored-dev.org.
 - **Build tool:** Eleventy v3 (see ADR-002 for the technology decision).
 - **Build output:** `site/_site/`.
