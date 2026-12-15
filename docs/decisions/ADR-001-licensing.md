@@ -20,7 +20,7 @@ Both repos need a license. Without one, copyright law defaults to "all rights re
 
 The licensing choice is constrained by two competing forces:
 
-**Adoption requires low friction.** The example repo's entire purpose is to be copied into other projects — including proprietary enterprise codebases. Files like CI configuration and skills get dropped into repos alongside closed-source code. A license that creates legal anxiety around this use case kills adoption.
+**Adoption requires low friction.** The example repo's entire purpose is to be copied into other projects — including proprietary enterprise codebases. Files like CI configuration get dropped into repos alongside closed-source code. A license that creates legal anxiety around this use case kills adoption.
 
 **The work must stay open.** The framework and its tooling should not be forkable into a closed-source "Anchored Development Enterprise Edition." If someone improves the ADR writing skill or the CI configuration, those improvements should remain available to the community.
 
@@ -30,14 +30,14 @@ Additionally, the spec repo contains two distinct types of content — prose (th
 
 ### Code: MPL 2.0 (Mozilla Public License 2.0)
 
-All code in both repositories is licensed under MPL 2.0. This includes skills, scripts, CI configuration, build tooling, and any other executable or configuration files.
+All code in both repositories is licensed under MPL 2.0. This includes scripts, CI configuration, build tooling, and any other executable or configuration files.
 
 MPL 2.0 is a **file-level copyleft** license:
 
 - If someone modifies an MPL-licensed file, the modified version must be distributed under MPL 2.0. They cannot close-source improvements to the framework's tooling.
 - Including MPL-licensed files alongside proprietary code in the same project is explicitly permitted. The copyleft obligation does not spread beyond the individual file boundary.
 
-This file-level scoping is critical because the example repo's adoption model is "copy these files into your project." Teams must be able to drop the example's CI configuration or skills into a proprietary codebase without any licensing concern about the rest of their code.
+This file-level scoping is critical because the example repo's adoption model is "copy these files into your project." Teams must be able to drop the example's CI configuration into a proprietary codebase without any licensing concern about the rest of their code.
 
 ### Specification text and website: CC BY-SA 4.0
 
