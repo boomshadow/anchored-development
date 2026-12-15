@@ -21,11 +21,11 @@ stages:
 # check runs in branch pipelines (`branch_pipelines`), on every branch other
 # than the default.
 include:
-  - component: gitlab.com/boomshadow-dev/anchor-watch/drift-check@5.0.0
+  - component: gitlab.com/boomshadow-dev/anchor-watch/drift-check@5.1.0
     inputs:
       stage: drift-detection
       branch_pipelines: true
-  - component: gitlab.com/boomshadow-dev/anchor-watch/index-check@5.0.0
+  - component: gitlab.com/boomshadow-dev/anchor-watch/index-check@5.1.0
     inputs:
       stage: validate
 
