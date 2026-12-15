@@ -22,7 +22,7 @@ The licensing choice is constrained by two competing forces:
 
 **Adoption requires low friction.** The example repo's entire purpose is to be copied into other projects — including proprietary enterprise codebases. Files like CI configuration get dropped into repos alongside closed-source code. A license that creates legal anxiety around this use case kills adoption.
 
-**The work must stay open.** The framework and its tooling should not be forkable into a closed-source "Anchored Development Enterprise Edition." If someone improves the ADR writing skill or the CI configuration, those improvements should remain available to the community.
+**The work must stay open.** The framework and its tooling should not be forkable into a closed-source "Anchored Development Enterprise Edition." If someone improves the CI configuration or the build tooling, those improvements should remain available to the community.
 
 Additionally, the spec repo contains two distinct types of content — prose (the specification) and code (build tooling) — which are best served by different license families.
 
