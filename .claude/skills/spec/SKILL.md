@@ -1,6 +1,6 @@
 ---
 name: spec
-description: 'Executable tooling for Specifications: validate frontmatter, generate docs/specs/INDEX.md, and guide spec lifecycle (create, update, delete). Use after any spec creation, edit, rename, or deletion. Writing rules and philosophy live in docs/specs/SPEC-000-anchored-development.md ("Writing Specs" section).'
+description: 'Tooling for Specifications: validate frontmatter and generate docs/specs/INDEX.md with anchor-watch index, and guide spec lifecycle (create, update, delete). Use after any spec creation, edit, rename, or deletion. Writing rules and philosophy live in docs/specs/SPEC-000-anchored-development.md ("Writing Specs" section).'
 ---
 
 # Spec Skill
@@ -56,16 +56,18 @@ After any spec creation, edit, rename, or deletion.
 ### How to Run
 
 ```bash
-docker run --rm -v "$(pwd):/workspace" -w /workspace python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd sh -c "pip install -q pyyaml && python3 .claude/skills/spec/scripts/generate_index.py"
+anchor-watch-local index
 ```
+
+`anchor-watch-local` is the local plug from [anchor-watch](https://github.com/boomshadow/anchor-watch) (`bin/anchor-watch-local`): it runs `anchor-watch index` in the anchor-watch image, so nothing is installed in this repository. CI runs `anchor-watch index --check` through anchor-watch's `index-check` component, and fails when either index is stale.
 
 ### What It Does
 
-1. **Validates** all `SPEC-*.md` files in `docs/specs/` — checks filename format, unique numbers, YAML frontmatter presence and parseability, required fields (`title`, `description`, `status`, `tags`), status values, and that tags are a list of lowercase strings. Each problem is reported against its file, and checking continues across the remaining files.
-2. **Generates** `docs/specs/INDEX.md` — but only if validation passes with zero errors.
+1. **Validates** every spec and ADR — the `SPEC-*.md` files in `docs/specs/` and the `ADR-*.md` files in `docs/decisions/`: filename format, unique numbers, frontmatter presence and shape, required fields (`title`, `description`, `status`, `tags`), status values, that tags are a list of lowercase strings, and required ADR body sections (`Context`, `Decision`, `Consequences`). Each problem is reported against its file and line, and checking continues across the remaining files.
+2. **Generates** both `docs/specs/INDEX.md` and `docs/decisions/INDEX.md` — but only if validation passes with zero errors.
 
 ### On Failure
 
-If the script exits non-zero, fix the reported errors before proceeding.
+If the command exits non-zero, fix the reported errors before proceeding.
 
-**Draft status errors are never pre-existing conditions to ignore.** If the validator reports `status is 'draft' (signals incomplete work)`, the current session must resolve it. Verify the spec reflects current codebase reality, set `status: accepted`, and re-run the validator.
+**Draft status errors are never pre-existing conditions to ignore.** If the validator reports that a status is draft (`status is draft, which signals incomplete work`), the current session must resolve it. Verify the spec reflects current codebase reality, set `status: accepted`, and re-run the validator.

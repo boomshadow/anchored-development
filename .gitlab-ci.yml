@@ -15,25 +15,19 @@ stages:
   - drift-detection
   - guard
 
-validate:spec-index:
-  stage: validate
-  image: python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
-  before_script:
-    - apk add --no-cache git
-    - pip install -q 'pyyaml==6.0.3'
-  script:
-    - python3 .claude/skills/spec/scripts/generate_index.py
-    - git diff --exit-code docs/specs/INDEX.md
-
-validate:adr-index:
-  stage: validate
-  image: python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
-  before_script:
-    - apk add --no-cache git
-    - pip install -q 'pyyaml==6.0.3'
-  script:
-    - python3 .claude/skills/adr/scripts/generate_index.py
-    - git diff --exit-code docs/decisions/INDEX.md
+# Drift detection and the index check come from anchor-watch's GitLab CI/CD
+# components, pinned to a release that Renovate bumps (ADR-006). This project
+# is a pull mirror of a GitHub repository with no merge requests, so the drift
+# check runs in branch pipelines (`branch_pipelines`), on every branch other
+# than the default.
+include:
+  - component: gitlab.com/boomshadow-dev/anchor-watch/drift-check@5.0.0
+    inputs:
+      stage: drift-detection
+      branch_pipelines: true
+  - component: gitlab.com/boomshadow-dev/anchor-watch/index-check@5.0.0
+    inputs:
+      stage: validate
 
 build:smoke-test:
   stage: build
@@ -41,20 +35,6 @@ build:smoke-test:
   script:
     - npm ci
     - npm test
-
-anchor-watch:
-  stage: drift-detection
-  image: docker.io/boomshadow/anchor-watch:4.3.0@sha256:e1902cc27e6f20a23664907687a6828cd7ce6a0d29e0c7b273c90b899b5f1d6d
-  script:
-    - node .claude/agents/scripts/ci-drift-detector.mjs
-  allow_failure: false
-  # Every change on its way to the default branch: a merge request, or a branch
-  # when the repository has no merge requests (a pull mirror of a repository
-  # hosted elsewhere). The script diffs from where the branch left the default
-  # branch.
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 # Enforces the versioning ritual (AGENTS.md § Versioning & releases): a change to
 # the framework spec is a release, so it must bump the version. Runs only when
