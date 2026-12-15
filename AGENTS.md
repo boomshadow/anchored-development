@@ -28,6 +28,8 @@ Specs here describe what a visitor or an adopter perceives, not how the site ach
 
 Structural decisions (page names, page count, build tool) belong in specs. Palette color names (sage green, dusty rose, lavender) are design vocabulary and welcome in specs — they communicate intent. Hex codes, CSS property values, and other implementation specifics belong in the code or in self-documenting artifacts like the colophon.
 
+ADR Decision sections document specific technical choices — naming the tool, the pattern, the tradeoff. That specificity is the point. Consequences sections describe what changes for the team, not implementation details: avoid claims about the current state of other files (e.g., "`.gitlab-ci.yml` is unchanged"), which go stale, and describe the structural outcome instead (e.g., "No deployment stage was added to CI").
+
 ## Versioning & releases
 
 Anchored Development is a versioned standard ([SemVer](https://semver.org)). Any change to [SPEC-000](docs/specs/SPEC-000-anchored-development.md) is a release and MUST:

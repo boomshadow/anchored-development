@@ -51,7 +51,7 @@ Deployment is not a CI job — Workers Builds handles builds and deploys indepen
 
 `package.json` and `eleventy.config.js` live at the repository root rather than inside `site/`. This is a deliberate choice — the build needs to read SPEC-000 from `docs/specs/`, and paths in Eleventy resolve relative to the project root. Placing the configuration at the repo root means the spec file path works naturally without path gymnastics.
 
-The tradeoff is two additional files at the repo root. This is acceptable because the repository already acknowledges mixed concerns (specs, ADRs, skills, CI configuration, and site source all coexist).
+The tradeoff is two additional files at the repo root. This is acceptable because the repository already acknowledges mixed concerns (specs, ADRs, CI configuration, and site source all coexist).
 
 ### Rejected: Hugo
 
