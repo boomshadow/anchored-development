@@ -11,10 +11,10 @@ tags: [licensing, mpl-2.0, cc-by-sa-4.0, gpl, apache, open-source, adoption, cop
 
 Anchored Development is published as two repositories:
 
-1. **Spec repo** — The authoritative home of SPEC-000, issues/PRs, and a published website. Contains both the specification text (prose) and code (CI/CD pipelines, build tooling, static site assets). The spec repo dogfoods the framework with its own skills, and with anchor-watch for drift detection and index generation.
-2. **Example repo** — A minimal adopting project for teams to start from. Contains the framework spec, skills, CI configuration that runs the drift detection and index tooling, and entry files. This is what teams copy from when adopting.
+1. **Spec repo** — The authoritative home of SPEC-000, issues/PRs, and a published website. Contains both the specification text (prose) and code (CI/CD pipelines, build tooling, static site assets). The spec repo dogfoods the framework with anchor-watch: its Claude Code plugin's spec and ADR skills, and its components for drift detection and index generation.
+2. **Example repo** — A minimal adopting project for teams to start from. Contains the framework spec, CI configuration that runs the drift detection and index tooling, the settings that enable the spec and ADR skills, and entry files. This is what teams copy from when adopting.
 
-The drift detection and index tooling itself lives in a third repository, [anchor-watch](https://github.com/boomshadow/anchor-watch), also licensed under MPL 2.0. Projects use it by version rather than copying it, so its licensing is anchor-watch's own and is outside this decision.
+The drift detection and index tooling, and the spec and ADR skills, live in a third repository, [anchor-watch](https://github.com/boomshadow/anchor-watch), also licensed under MPL 2.0. Projects use it by version rather than copying it, so its licensing is anchor-watch's own and is outside this decision.
 
 Both repos need a license. Without one, copyright law defaults to "all rights reserved" — nobody can legally copy, modify, or redistribute the work. That's the opposite of the goal.
 
