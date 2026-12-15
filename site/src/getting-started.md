@@ -36,9 +36,15 @@ your-project/
 │   │   └── INDEX.md
 │   └── decisions/
 │       └── INDEX.md
-├── drift-detector.sh  ← wire into your CI pipeline
+├── .gitlab-ci.yml  ← runs drift detection on every change (or your CI)
 ├── AGENTS.md  (or your AI entry file)
 └── README.md
 ```
 
 Everything else grows from here.
+
+## Drift Detection Tooling
+
+The spec requires drift detection on every change and leaves the mechanism to you: an AI agent, a script, a dedicated tool, or anything that meets its [Drift Detection](https://anchored-dev.org/#drift-detection) requirements.
+
+[anchor-watch](https://github.com/boomshadow/anchor-watch) is the reference tooling, and what the example repository and this project use. It is one versioned Docker image with GitLab CI/CD components that check every change for drift and keep the indexes current, and a local command that runs the same check on a developer's machine before a push. A project includes it by version, so improvements arrive as a version bump rather than as files to copy.

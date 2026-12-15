@@ -27,7 +27,7 @@ This project follows its own framework. The specs, ADRs, and tooling here are *N
 
 * **Specs**: link:docs/specs/[docs/specs/] — behavioral expectations by domain
 * **ADRs**: link:docs/decisions/[docs/decisions/] — architectural reasoning and rejected alternatives
-* **Drift detection**: link:.claude/agents/drift-detector.md[.claude/agents/drift-detector.md] — agent and link:.gitlab-ci.yml[CI job] that enforces artifact consistency
+* **Drift detection**: the link:https://github.com/boomshadow/anchor-watch[anchor-watch] components in link:.gitlab-ci.yml[.gitlab-ci.yml], which check every change for artifact consistency and keep the indexes current (link:docs/decisions/ADR-006-anchor-watch-components.md[ADR-006])
 
 == Licensing
 
