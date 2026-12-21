@@ -21,11 +21,11 @@ stages:
 # check runs in branch pipelines (`branch_pipelines`), on every branch other
 # than the default.
 include:
-  - component: gitlab.com/boomshadow-dev/anchor-watch/drift-check@5.1.0
+  - component: gitlab.com/boomshadow-dev/anchor-watch/drift-check@5.3.1
     inputs:
       stage: drift-detection
       branch_pipelines: true
-  - component: gitlab.com/boomshadow-dev/anchor-watch/index-check@5.1.0
+  - component: gitlab.com/boomshadow-dev/anchor-watch/index-check@5.3.1
     inputs:
       stage: validate
 
@@ -43,7 +43,7 @@ build:smoke-test:
 # A branch pipeline compares against where the branch left the default branch.
 version-guard:
   stage: guard
-  image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+  image: alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
   variables:
     GIT_DEPTH: 0
   before_script:
